@@ -7,7 +7,7 @@
       },
       "backend": {
         "root": "Backend",
-        "entrypoint": "index.js"
+        "entrypoint": "src/app.js"
       }
     },
     "rewrites": [
