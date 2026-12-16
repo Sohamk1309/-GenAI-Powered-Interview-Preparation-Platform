@@ -4,14 +4,17 @@ const mongoose = require("mongoose")
 const userSchema = new mongoose.Schema({
     username: {
         type: String,
-        unique: [ true, "username already taken" ],
+        unique: true,
         required: true,
+        trim: true,
     },
 
     email: {
         type: String,
-        unique: [ true, "Account already exists with this email address" ],
+        unique: true,
         required: true,
+        trim: true,
+        lowercase: true,
     },
 
     password: {

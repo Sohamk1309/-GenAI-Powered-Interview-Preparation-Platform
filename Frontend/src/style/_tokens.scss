@@ -1,0 +1,42 @@
+// ── InterviewAI design tokens ────────────────────────────────────────────────
+// One flat palette for the whole app: paper background, ink text,
+// a single bottle-green accent. No gradients, glows or tinted shadows.
+
+// Surfaces
+$bg-page:        #F2F3EF;   // paper
+$bg-card:        #FFFFFF;
+$bg-panel:       #F8F9F6;
+$bg-input:       #FFFFFF;
+$border-color:   #D8DBD3;
+$border-strong:  #B9BEB4;
+
+// Text
+$text-primary:   #1C2430;   // ink
+$text-muted:     #5F6874;
+
+// Accent
+$accent:         #1F5C4C;   // bottle green
+$accent-hover:   #174639;
+$accent-soft:    #E4EEE9;
+$accent-alt:     $accent;   // kept for older rules
+
+// Status
+$severity-high:   #A63D2A;
+$severity-medium: #94650F;
+$severity-low:    #2F6B52;
+$error:           #A63D2A;
+$error-soft:      #F7E9E5;
+
+// Informational
+$info-bg:        #EEF1F4;
+$info-border:    #CDD4DC;
+$badge-required: $severity-high;
+$badge-best:     $accent;
+
+// Type
+$font-stack:     'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-serif:     'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+
+// Shape
+$radius-sm: 6px;
+$radius:    8px;

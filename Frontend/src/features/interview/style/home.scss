@@ -1,20 +1,5 @@
-// ── Variables ────────────────────────────────────────────────────────────────
-$bg-page:        #0d1117;
-$bg-card:        #161b22;
-$bg-panel:       #1c2230;
-$bg-input:       #1e2535;
-$border-color:   #2a3348;
-$text-primary:   #e6edf3;
-$text-muted:     #7d8590;
-$accent:         #ff2d78;
-$accent-alt:     #ff6b9d;
-$badge-required: #ff2d78;
-$badge-best:     #ff2d78;
-$info-bg:        #1b2a4a;
-$info-border:    #2d4a7a;
-$font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+@use "../../../style/tokens" as *;
 
-// ── Page Shell ───────────────────────────────────────────────────────────────
 .home-page {
     width: 100%;
     min-height: 100vh;
@@ -36,7 +21,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
 
     h1 {
         font-size: 2.25rem;
-        font-weight: 700;
+        font-weight: 500;
         margin-bottom: 0.5rem;
         color: $text-primary;
     }
@@ -168,8 +153,6 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     font-weight: 600;
     padding: 0.15rem 0.5rem;
     border-radius: 0.3rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
 
     &--required {
         background-color: rgba($badge-required, 0.15);
@@ -279,14 +262,14 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
 
     &__icon {
         flex-shrink: 0;
-        color: #4a90e2;
+        color: $text-muted;
         margin-top: 1px;
     }
 
     p {
         margin: 0;
         font-size: 0.8rem;
-        color: #8ab4f8;
+        color: $text-muted;
         line-height: 1.5;
 
         strong {
@@ -301,22 +284,23 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, $accent 0%, darken($accent, 10%) 100%);
+    background-color: $accent;
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
     border: none;
     border-radius: 0.5rem;
     cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
+    transition: background-color 0.15s;
     font-family: $font-stack;
 
     &:hover {
-        opacity: 0.9;
+        background-color: $accent-hover;
     }
 
-    &:active {
-        transform: scale(0.98);
+    &:focus-visible {
+        outline: 2px solid $accent;
+        outline-offset: 2px;
     }
 }
 
@@ -340,7 +324,15 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.35rem;
+            cursor: pointer;
+            transition: border-color 0.15s;
+
+            &:hover { border-color: $border-strong; }
+
+            h3 { font-size: 1rem; font-weight: 600; }
+
+            .report-meta { font-size: 0.85rem; color: $text-muted; }
             cursor: pointer;
             flex-shrink: 0;
 
@@ -360,6 +352,11 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     display: flex;
     gap: 1.5rem;
 
+    span {
+        font-size: 0.8rem;
+        color: $text-muted;
+    }
+
     a {
         font-size: 0.8rem;
         color: $text-muted;
@@ -371,3 +368,51 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
         }
     }
 }
+
+// ── Top Bar ──────────────────────────────────────────────────────────────────
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+
+    &__brand {
+        font-family: $font-serif;
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+
+    &__user {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    &__name {
+        color: $text-muted;
+        font-size: 0.9rem;
+    }
+
+    &__logout {
+        padding: 0.45rem 0.9rem;
+        border: 1px solid $border-color;
+        border-radius: 0.55rem;
+        background: transparent;
+        color: $text-primary;
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            border-color: $accent;
+            color: $accent;
+        }
+    }
+}
+
+.home-page { position: relative; padding-top: 5rem; }

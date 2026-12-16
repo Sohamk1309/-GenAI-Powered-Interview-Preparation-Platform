@@ -1,18 +1,4 @@
-// ── Shared Variables (mirrors home.scss theme) ────────────────────────────────
-$bg-page: #0d1117;
-$bg-card: #161b22;
-$bg-panel: #1c2230;
-$bg-input: #1e2535;
-$border-color: #2a3348;
-$text-primary: #e6edf3;
-$text-muted: #7d8590;
-$accent: #ff2d78;
-$font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-// severity palette
-$severity-high: #ff4d4d;
-$severity-medium: #f5a623;
-$severity-low: #3fb950;
+@use "../../../style/tokens" as *;
 
 *::-webkit-scrollbar {
     display: none;
@@ -65,8 +51,6 @@ $severity-low: #3fb950;
     &__label {
         font-size: 0.7rem;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         color: $text-muted;
         padding: 0 0.75rem;
         margin-bottom: 0.5rem;
@@ -142,7 +126,7 @@ $severity-low: #3fb950;
 
     h2 {
         font-size: 1.1rem;
-        font-weight: 700;
+        font-weight: 600;
         color: $text-primary;
         margin: 0;
     }
@@ -172,7 +156,7 @@ $severity-low: #3fb950;
     transition: border-color 0.2s;
 
     &:hover {
-        border-color: lighten($border-color, 8%);
+        border-color: $border-strong;
     }
 
     &__header {
@@ -187,7 +171,7 @@ $severity-low: #3fb950;
     &__index {
         flex-shrink: 0;
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: 600;
         color: $accent;
         background-color: rgba($accent, 0.1);
         border: 1px solid rgba($accent, 0.2);
@@ -234,30 +218,28 @@ $severity-low: #3fb950;
         p {
             margin: 0;
             font-size: 0.835rem;
-            color: lighten($text-muted, 15%);
+            color: $text-primary;
             line-height: 1.6;
         }
     }
 
     &__tag {
         font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-weight: 600;
         padding: 0.15rem 0.5rem;
         border-radius: 0.25rem;
         width: fit-content;
 
         &--intention {
-            color: #a78bfa;
-            background-color: rgba(#a78bfa, 0.1);
-            border: 1px solid rgba(#a78bfa, 0.2);
+            color: $text-muted;
+            background-color: $bg-panel;
+            border: 1px solid $border-color;
         }
 
         &--answer {
-            color: #3fb950;
-            background-color: rgba(#3fb950, 0.1);
-            border: 1px solid rgba(#3fb950, 0.2);
+            color: $accent;
+            background-color: $accent-soft;
+            border: 1px solid rgba($accent, 0.25);
         }
     }
 }
@@ -277,7 +259,7 @@ $severity-low: #3fb950;
         top: 0;
         bottom: 0;
         width: 2px;
-        background: linear-gradient(to bottom, $accent, rgba($accent, 0.1));
+        background-color: $border-color;
         border-radius: 1px;
     }
 }
@@ -310,7 +292,7 @@ $severity-low: #3fb950;
 
     &__badge {
         font-size: 0.7rem;
-        font-weight: 700;
+        font-weight: 600;
         color: $accent;
         background-color: rgba($accent, 0.1);
         border: 1px solid rgba($accent, 0.25);
@@ -338,7 +320,7 @@ $severity-low: #3fb950;
             align-items: flex-start;
             gap: 0.5rem;
             font-size: 0.845rem;
-            color: lighten($text-muted, 12%);
+            color: $text-primary;
             line-height: 1.5;
         }
     }
@@ -378,8 +360,6 @@ $severity-low: #3fb950;
     &__label {
         font-size: 0.75rem;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         color: $text-muted;
         margin: 0;
         align-self: flex-start;
@@ -410,7 +390,7 @@ $severity-low: #3fb950;
 
     &__value {
         font-size: 1.6rem;
-        font-weight: 800;
+        font-weight: 600;
         color: $text-primary;
         line-height: 1;
     }
@@ -438,8 +418,6 @@ $severity-low: #3fb950;
     &__label {
         font-size: 0.75rem;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         color: $text-muted;
         margin: 0;
     }
@@ -476,4 +454,15 @@ $severity-low: #3fb950;
         background-color: rgba($severity-low, 0.1);
         border-color: rgba($severity-low, 0.25);
     }
+}
+
+// ── Back link ────────────────────────────────────────────────────────────────
+.interview-nav__back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: $text-muted;
+    font-size: 0.85rem;
+    text-decoration: none;
+
+    &:hover { color: $text-primary; }
 }

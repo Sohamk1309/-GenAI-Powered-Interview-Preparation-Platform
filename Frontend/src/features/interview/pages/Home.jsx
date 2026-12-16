@@ -2,27 +2,45 @@ import React, { useState, useRef } from 'react'
 import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
+import { useAuth } from '../../auth/hooks/useAuth'
 
 const Home = () => {
 
-    const { loading, generateReport,reports } = useInterview()
+    const { loading, error, generateReport, reports } = useInterview()
+    const [ formError, setFormError ] = useState("")
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const [ resumeFile, setResumeFile ] = useState(null)
     const resumeInputRef = useRef()
 
     const navigate = useNavigate()
+    const { user, handleLogout } = useAuth()
 
     const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[ 0 ]
+        setFormError("")
+        const resumeFile = resumeInputRef.current?.files[ 0 ]
+
+        if (!jobDescription.trim()) {
+            setFormError("Please paste the job description.")
+            return
+        }
+        if (!resumeFile && !selfDescription.trim()) {
+            setFormError("Please upload a resume or write a quick self-description.")
+            return
+        }
+
         const data = await generateReport({ jobDescription, selfDescription, resumeFile })
-        navigate(`/interview/${data._id}`)
+        if (data?._id) {
+            navigate(`/interview/${data._id}`)
+        }
     }
 
     if (loading) {
         return (
             <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
+                <span className='spinner' />
+                <h1>Generating your plan</h1>
+                <p>This usually takes about 30 seconds.</p>
             </main>
         )
     }
@@ -30,10 +48,19 @@ const Home = () => {
     return (
         <div className='home-page'>
 
+            {/* Top Bar */}
+            <nav className='top-bar'>
+                <span className='top-bar__brand'>InterviewAI</span>
+                <div className='top-bar__user'>
+                    {user && <span className='top-bar__name'>Hi, {user.username}</span>}
+                    <button className='top-bar__logout' onClick={handleLogout}>Log out</button>
+                </div>
+            </nav>
+
             {/* Page Header */}
             <header className='page-header'>
-                <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>
-                <p>Let our AI analyze the job requirements and your unique profile to build a winning strategy.</p>
+                <h1>Plan your next interview</h1>
+                <p>Paste the job description and add your resume. You get likely questions, the skills to work on and a day-by-day plan.</p>
             </header>
 
             {/* Main Card */}
@@ -55,7 +82,6 @@ const Home = () => {
                             placeholder={`Paste the full job description here...\ne.g. 'Senior Frontend Engineer at Google requires proficiency in React, TypeScript, and large-scale system design...'`}
                             maxLength={5000}
                         />
-                        {/* <div className='char-counter'>0 / 5000 chars</div> */}
                         <div className='char-counter'>{jobDescription.length} / 5000 chars</div>
                     </div>
 
@@ -75,29 +101,26 @@ const Home = () => {
                         <div className='upload-section'>
                             <label className='section-label'>
                                 Upload Resume
-                                <span className='badge badge--best'>Best Results</span>
+                                <span className='badge badge--best'>Recommended</span>
                             </label>
                             <label className='dropzone' htmlFor='resume'>
                                 <span className='dropzone__icon'>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>
                                 </span>
-                                {/* <p className='dropzone__title'>Click to upload or drag &amp; drop</p>
-                                <p className='dropzone__subtitle'>PDF or DOCX (Max 5MB)</p> */}
                                 <p className='dropzone__title'>
-                                    {resumeFile ? resumeFile.name : 'Click to upload or drag & drop'}
+                                    {resumeFile ? resumeFile.name : 'Choose a PDF'}
                                 </p>
 
                                 <p className='dropzone__subtitle'>
-                                    {resumeFile ? 'Resume selected successfully' : 'PDF or DOCX (Max 5MB)'}
+                                    {resumeFile ? 'Click to choose a different file' : 'Up to 3 MB'}
                                 </p>
-                                {/* <input ref={resumeInputRef} hidden type='file' id='resume' name='resume' accept='.pdf,.docx' /> */}
                                 <input
                                     ref={resumeInputRef}
                                     hidden
                                     type='file'
                                     id='resume'
                                     name='resume'
-                                    accept='.pdf,.docx'
+                                    accept='.pdf'
                                     onChange={(e) => setResumeFile(e.target.files[0])}
                                 />
                             </label>
@@ -128,14 +151,19 @@ const Home = () => {
                     </div>
                 </div>
 
+                {(formError || error) && (
+                    <p className='form-error' role='alert' style={{ color: '#ff6b6b', margin: '0 1.5rem 1rem' }}>
+                        {formError || error}
+                    </p>
+                )}
+
                 {/* Card Footer */}
                 <div className='interview-card__footer'>
-                    <span className='footer-info'>AI-Powered Strategy Generation &bull; Approx 30s</span>
+                    <span className='footer-info'>Takes about 30 seconds</span>
                     <button
                         onClick={handleGenerateReport}
                         className='generate-btn'>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" /></svg>
-                        Generate My Interview Strategy
+                        Generate plan
                     </button>
                 </div>
             </div>
@@ -143,7 +171,7 @@ const Home = () => {
             {/* Recent Reports List */}
             {reports.length > 0 && (
                 <section className='recent-reports'>
-                    <h2>My Recent Interview Plans</h2>
+                    <h2>Your plans</h2>
                     <ul className='reports-list'>
                         {reports.map(report => (
                             <li key={report._id} className='report-item' onClick={() => navigate(`/interview/${report._id}`)}>
@@ -158,9 +186,7 @@ const Home = () => {
 
             {/* Page Footer */}
             <footer className='page-footer'>
-                <a href='#'>Privacy Policy</a>
-                <a href='#'>Terms of Service</a>
-                <a href='#'>Help Center</a>
+                <span>© {new Date().getFullYear()} InterviewAI</span>
             </footer>
         </div>
     )

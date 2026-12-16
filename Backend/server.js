@@ -1,10 +1,8 @@
-require("dotenv").config()
+// Local development entry point. On Vercel, src/app.js is used directly.
 const app = require("./src/app")
-const connectToDB = require("./src/config/database")
 
-connectToDB()
+const PORT = process.env.PORT || 3000
 
-
-app.listen(3000, () => {
-    console.log("Server is running on port 3000")
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`)
 })

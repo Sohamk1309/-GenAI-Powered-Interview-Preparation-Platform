@@ -1,20 +1,31 @@
-.button{
+@use "./tokens" as *;
 
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: none;
-    outline: none;
-    padding-inline: 1.5rem;
-    padding-block: 0.75rem;
-    border-radius: 1rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: $radius-sm;
+    font: inherit;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.15s;
 
-    transition: all 0.3s ease-in-out;
+    &.primary-button {
+        background-color: $accent;
+        color: #fff;
 
-    &.primary-button{
-        background-color: #e1034d;
-        color: white;
+        &:hover { background-color: $accent-hover; }
     }
 
-    &:active{
-        transform: scale(0.9);
+    &:focus-visible {
+        outline: 2px solid $accent;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: progress;
     }
 }
